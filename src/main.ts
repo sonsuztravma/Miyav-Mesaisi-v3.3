@@ -80,6 +80,7 @@ async function bootstrap(): Promise<void> {
     parent: 'game-container',
     backgroundColor: '#5c3924',
     scale: {
+      parent: 'game-container',
       mode: Phaser.Scale.RESIZE,
       width: initialWidth,
       height: initialHeight,
@@ -94,26 +95,37 @@ async function bootstrap(): Promise<void> {
     scene: [BootScene, HomeScene],
   });
 
-  // Keep Phaser canvas strictly matched to #game-container whenever top bar or side panel toggles
+  // Keep Phaser canvas strictly matched 1:1 to #game-container whenever HUD, side panel, or fullscreen changes
+  const syncContainerSize = () => {
+    if (!containerEl || !game.isBooted || !game.scale) return;
+    const rect = containerEl.getBoundingClientRect();
+    const w = Math.max(1, Math.floor(rect.width));
+    const h = Math.max(1, Math.floor(rect.height));
+    if (game.scale.width !== w || game.scale.height !== h) {
+      game.scale.setParentSize(w, h);
+      game.scale.resize(w, h);
+      game.scale.updateBounds();
+    } else {
+      game.scale.updateBounds();
+    }
+  };
   if (containerEl && typeof ResizeObserver !== 'undefined') {
-    let lastW = initialWidth;
-    let lastH = initialHeight;
-    const syncContainerSize = () => {
-      if (!game.isBooted || !game.scale) return;
-      const rect = containerEl.getBoundingClientRect();
-      const w = Math.max(1, Math.floor(rect.width));
-      const h = Math.max(1, Math.floor(rect.height));
-      if (w !== lastW || h !== lastH) {
-        lastW = w;
-        lastH = h;
-        game.scale.resize(w, h);
-      }
-    };
     const ro = new ResizeObserver(() => {
       window.requestAnimationFrame(syncContainerSize);
     });
     ro.observe(containerEl);
   }
+  document.addEventListener('fullscreenchange', () => {
+    window.requestAnimationFrame(syncContainerSize);
+    window.setTimeout(syncContainerSize, 150);
+  });
+  document.addEventListener('webkitfullscreenchange', () => {
+    window.requestAnimationFrame(syncContainerSize);
+    window.setTimeout(syncContainerSize, 150);
+  });
+  window.addEventListener('resize', () => {
+    window.requestAnimationFrame(syncContainerSize);
+  });
 
   const getHome = (): HomeScene | null => {
     const s = game.scene.getScene('HomeScene');
@@ -450,7 +462,10 @@ async function bootstrap(): Promise<void> {
   );
 
   gameEvents.on('boot-progress', (p: number) => hud.setLoadingProgress(p));
-  gameEvents.on('hud', (snap: HudSnapshot) => hud.update(snap));
+  gameEvents.on('hud', (snap: HudSnapshot) => {
+    hud.update(snap);
+    window.requestAnimationFrame(syncContainerSize);
+  });
   gameEvents.on('toast', (msg: string) => hud.showToast(msg));
   gameEvents.on('request-photo', () => triggerTakePhoto());
   gameEvents.on('request-start-from-title', () => hud.triggerStartFromKeyboard());
@@ -480,6 +495,7 @@ async function bootstrap(): Promise<void> {
       home.setPhotoCount(albumStore.getCount());
     }
     hud.setReady(savedHighScore, loadedSave, saveSlotsStore.getSlots().length);
+    window.requestAnimationFrame(syncContainerSize);
   });
 
   // Handle WebGL context loss gracefully

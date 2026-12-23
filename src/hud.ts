@@ -101,6 +101,8 @@ export class HudController {
   private btnJournalPause = document.getElementById('btn-journal-pause') as HTMLButtonElement;
   private btnHelpPause = document.getElementById('btn-help-pause') as HTMLButtonElement;
   private btnMutePause = document.getElementById('btn-mute-pause') as HTMLButtonElement;
+  private btnFullscreen = document.getElementById('btn-fullscreen') as HTMLButtonElement;
+  private btnFullscreenPause = document.getElementById('btn-fullscreen-pause') as HTMLButtonElement;
   private sideAlertBadge = document.getElementById('side-alert-badge')!;
   private topAlertBadge = document.getElementById('top-alert-badge')!;
   private alertsEmptyEl = document.getElementById('alerts-empty')!;
@@ -344,6 +346,11 @@ export class HudController {
     this.btnJournalPause.addEventListener('click', () => this.callbacks.onOpenJournal());
     this.btnHelpPause.addEventListener('click', () => this.callbacks.onOpenHelp());
     this.btnMutePause.addEventListener('click', () => this.callbacks.onToggleMute());
+    this.btnFullscreen.addEventListener('click', () => this.toggleFullscreen());
+    this.btnFullscreenPause.addEventListener('click', () => this.toggleFullscreen());
+    document.addEventListener('fullscreenchange', () => this.syncFullscreenButtons());
+    document.addEventListener('webkitfullscreenchange', () => this.syncFullscreenButtons());
+    this.syncFullscreenButtons();
 
     // Device-aware control copy & default panel collapse on narrow/laptop screens
     const isCoarse = window.matchMedia?.('(pointer: coarse)').matches;
@@ -499,6 +506,50 @@ export class HudController {
       this.custCatEditor.style.display = 'none';
       this.callbacks.onCloseCustomize();
     });
+  }
+
+  private getFullscreenElement(): Element | null {
+    const doc = document as Document & { webkitFullscreenElement?: Element | null };
+    return doc.fullscreenElement ?? doc.webkitFullscreenElement ?? null;
+  }
+
+  private toggleFullscreen(): void {
+    const doc = document as Document & {
+      webkitExitFullscreen?: () => Promise<void> | void;
+    };
+    const root = document.documentElement as HTMLElement & {
+      webkitRequestFullscreen?: () => Promise<void> | void;
+    };
+    try {
+      if (this.getFullscreenElement()) {
+        const exit = doc.exitFullscreen?.bind(doc) ?? doc.webkitExitFullscreen?.bind(doc);
+        if (exit) {
+          void Promise.resolve(exit()).catch(() => undefined);
+        }
+      } else {
+        const req = root.requestFullscreen?.bind(root) ?? root.webkitRequestFullscreen?.bind(root);
+        if (!req) {
+          this.showToast('📱 Bu tarayıcı tam ekranı kısıtlıyor — Paylaş → Ana Ekrana Ekle ile tam ekran oynayabilirsin.');
+          return;
+        }
+        void Promise.resolve(req()).catch(() => {
+          this.showToast('📱 Tam ekran açılamadı — tarayıcı ayarlarını kontrol et veya Ana Ekrana Ekle.');
+        });
+      }
+    } catch {
+      this.showToast('📱 Bu tarayıcı tam ekranı kısıtlıyor — Paylaş → Ana Ekrana Ekle ile tam ekran oynayabilirsin.');
+    }
+  }
+
+  private syncFullscreenButtons(): void {
+    const isFs = Boolean(this.getFullscreenElement());
+    const icon = isFs ? '🗗' : '⛶';
+    const label = isFs ? 'Tam Ekrandan Çık' : 'Tam Ekran';
+    this.btnFullscreen.setAttribute('aria-pressed', isFs ? 'true' : 'false');
+    this.btnFullscreen.title = label;
+    this.btnFullscreen.innerHTML = `${icon}<span class="btn-lbl"> ${label}</span>`;
+    this.btnFullscreenPause.setAttribute('aria-pressed', isFs ? 'true' : 'false');
+    this.btnFullscreenPause.textContent = `${icon} ${label}`;
   }
 
   private lastActiveHouseId: HouseId = 1;
@@ -951,7 +1002,7 @@ export class HudController {
     const isMobileViewport = window.innerWidth <= 900 || window.innerHeight <= 540;
     this.sidePanelBackdrop.classList.toggle('open', inGame && isMobileViewport && !this.sidePanelCollapsed);
     this.lastActiveHouseId = snap.activeHouseId;
-    this.btnMobileSpeed.textContent = snap.timeSpeed === 0 ? '⏸' : `${snap.timeSpeed}x`;
+    this.btnMobileSpeed.textContent = snap.timeSpeed === 0 ? 'Hız/Durdur · ⏸' : `Hız/Durdur · ${snap.timeSpeed}x`;
 
     const isMainRoom = snap.currentRoom === 'main';
     this.btnMobFood.style.display = isMainRoom ? 'inline-flex' : 'none';
@@ -1043,11 +1094,8 @@ export class HudController {
     this.hygieneFillEl.classList.toggle('crit', hyg <= 28);
 
     this.btnPause.classList.toggle('active-pause', snap.paused);
-    const pauseLbl = this.btnPause.querySelector('.btn-lbl');
-    if (pauseLbl) {
-      pauseLbl.textContent = snap.paused ? ' Devam' : ' Mola';
-    }
-    this.btnPause.firstChild && (this.btnPause.firstChild.textContent = snap.paused ? '▶' : '⏸');
+    this.btnPause.textContent = '☰ Menü';
+    this.btnPause.setAttribute('aria-label', snap.paused ? 'Menü (Oyun Duraklatıldı)' : 'Menü');
     this.syncMuteButton(snap.muted);
 
     // Daily Quests compact widget inside side panel

@@ -2249,7 +2249,18 @@ export class HomeScene extends Phaser.Scene {
       .setDepth(920)
       .setVisible(false);
 
-    this.mainRoomObjs.push(cardG, previewSprite, titleTxt, countText, statusText, barBg, barFill, enterBtn, warnBadge);
+    // Direct interactive hit zone so desktop mouse click & hover cursor always work reliably
+    const hitZone = this.add
+      .zone(cx, cy, w + 24, h + 16)
+      .setInteractive({ useHandCursor: true })
+      .setDepth(12);
+    hitZone.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+      if (this.screen !== 'playing' || this.currentRoom !== 'main') return;
+      if (pointer.rightButtonDown() || pointer.middleButtonDown()) return;
+      this.enterRoom(room);
+    });
+
+    this.mainRoomObjs.push(cardG, previewSprite, titleTxt, countText, statusText, barBg, barFill, enterBtn, warnBadge, hitZone);
 
     return {
       room,
@@ -3255,6 +3266,28 @@ export class HomeScene extends Phaser.Scene {
       if (this.screen !== 'playing') return;
       gameAudio.unlockAndStartBgm();
 
+      // Accurate screen-to-world conversion at any camera zoom & scroll position
+      const wp = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
+      const wx = wp.x;
+      const wy = wp.y;
+
+      // Direct left-click on Room Cards / Exit Door always works (even while time is paused!)
+      if (!pointer.rightButtonDown() && !pointer.middleButtonDown()) {
+        if (this.currentRoom === 'main') {
+          if (this.pointInRoomCard(wx, wy, LAYOUT.foodRoomCard)) {
+            this.enterRoom('food_room');
+            return;
+          }
+          if (this.pointInRoomCard(wx, wy, LAYOUT.litterRoomCard)) {
+            this.enterRoom('litter_room');
+            return;
+          }
+        } else if (Phaser.Math.Distance.Between(wx, wy, LAYOUT.subRoomExit.x, LAYOUT.subRoomExit.y) < 75) {
+          this.enterRoom('main');
+          return;
+        }
+      }
+
       // When time is paused (0x) or right/middle-click, drag pans the camera freely!
       if (this.timeSpeed === 0 || pointer.rightButtonDown() || pointer.middleButtonDown()) {
         const cam = this.cameras.main;
@@ -3271,35 +3304,12 @@ export class HomeScene extends Phaser.Scene {
         return;
       }
 
-      // Accurate screen-to-world conversion at any camera zoom & scroll position
-      const wp = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
-      const wx = wp.x;
-      const wy = wp.y;
-
       // If currently resting on the couch, clicking the sofa stands up; clicking elsewhere stands up & proceeds
       if (this.isRestingOnCouch) {
         const clickedSofa =
           Math.abs(wx - LAYOUT.sofa.x) <= 96 && Math.abs(wy - LAYOUT.sofa.y) <= 46;
         this.standUpFromCouch();
         if (clickedSofa) {
-          return;
-        }
-      }
-
-      // Direct click on Room Cards in Main Living Room enters the room immediately!
-      if (this.currentRoom === 'main') {
-        if (this.pointInRoomCard(wx, wy, LAYOUT.foodRoomCard)) {
-          this.enterRoom('food_room');
-          return;
-        }
-        if (this.pointInRoomCard(wx, wy, LAYOUT.litterRoomCard)) {
-          this.enterRoom('litter_room');
-          return;
-        }
-      } else {
-        // Direct click on left Exit Door returns to Main Living Room!
-        if (Phaser.Math.Distance.Between(wx, wy, LAYOUT.subRoomExit.x, LAYOUT.subRoomExit.y) < 75) {
-          this.enterRoom('main');
           return;
         }
       }
