@@ -1013,7 +1013,6 @@ export class HomeScene extends Phaser.Scene {
     // Hide transient interactive markers for a clean postcard-style snapshot
     const wasMoveMarker = this.moveMarker.visible;
     const wasInteractRing = this.interactRing.visible;
-    const wasInteractPrompt = this.interactPrompt.visible;
     this.moveMarker.setVisible(false);
     this.interactRing.setVisible(false);
     this.interactPrompt.setVisible(false);
@@ -1052,7 +1051,7 @@ export class HomeScene extends Phaser.Scene {
     const restore = () => {
       this.moveMarker.setVisible(wasMoveMarker);
       this.interactRing.setVisible(wasInteractRing);
-      this.interactPrompt.setVisible(wasInteractPrompt);
+      this.interactPrompt.setVisible(false);
       this.isCapturingPhoto = false;
     };
 
@@ -1243,7 +1242,7 @@ export class HomeScene extends Phaser.Scene {
     this.updateNearestHighlight();
 
     this.spawnParticles(this.playerX, this.playerY - 16, 'p_star', 8, 0xffe169);
-    gameEvents.emit('toast', `⚡ ${cat.def.name} yanına geldin! Yaklaş, [E]'ye bas veya tıkla!`);
+    gameEvents.emit('toast', `⚡ ${cat.def.name} yanına geldin! Yaklaş veya üzerine tıkla!`);
     this.emitHudSnapshot();
   }
 
@@ -2328,7 +2327,7 @@ export class HomeScene extends Phaser.Scene {
     this.drawSubRoomExitDoor(g, this.foodRoomObjs);
 
     this.foodRoomHeaderText = this.add
-      .text(WORLD_WIDTH / 2, WALL_THICKNESS + 42, '🍽️ MAMA & SU ODASI — Kaplara tıkla veya [E] ile doldur', {
+      .text(WORLD_WIDTH / 2, WALL_THICKNESS + 42, '🍽️ MAMA & SU ODASI — Kaplara dokun veya tıkla', {
         fontFamily: '"Lilita One", "Varela Round", sans-serif',
         fontSize: '22px',
         color: '#fff7e8',
@@ -2401,7 +2400,7 @@ export class HomeScene extends Phaser.Scene {
     this.drawSubRoomExitDoor(g, this.litterRoomObjs);
 
     this.litterRoomHeaderText = this.add
-      .text(WORLD_WIDTH / 2, WALL_THICKNESS + 42, '🪣 KUM ODASI — Kirli kaplara tıkla veya [E] ile temizle', {
+      .text(WORLD_WIDTH / 2, WALL_THICKNESS + 42, '🪣 KUM ODASI — Kirli kaplara dokun veya tıkla', {
         fontFamily: '"Lilita One", "Varela Round", sans-serif',
         fontSize: '22px',
         color: '#fff7e8',
@@ -2925,8 +2924,8 @@ export class HomeScene extends Phaser.Scene {
     const tag = this.secondHouseUnlocked ? `${this.activeHouseId}. EV • ` : '';
     this.housePlaqueText.setText(isH2 ? '🏡 2. EV — Bahçeli Ek Ev' : '🏠 1. EV');
     this.housePlaqueText.setBackgroundColor(isH2 ? '#4f7a53' : '#8f5230');
-    this.foodRoomHeaderText.setText(`🍽️ ${tag}MAMA & SU ODASI — Kaplara tıkla, [E] doldur veya [R] hepsini bak`);
-    this.litterRoomHeaderText.setText(`🪣 ${tag}KUM ODASI — Kirli kaplara tıkla, [E] temizle veya [R] hepsini bak`);
+    this.foodRoomHeaderText.setText(`🍽️ ${tag}MAMA & SU ODASI — Kaplara dokun veya tıkla`);
+    this.litterRoomHeaderText.setText(`🪣 ${tag}KUM ODASI — Kirli kaplara dokun veya tıkla`);
 
     // Distinct warm sage garden-home palette for House 2
     if (isH2) {
@@ -5277,13 +5276,11 @@ export class HomeScene extends Phaser.Scene {
   }
 
   private updateNearestHighlight(): void {
+    this.interactPrompt.setVisible(false);
+
     if (this.isRestingOnCouch) {
       this.nearestTarget = null;
       this.interactRing.setVisible(false);
-      this.interactPrompt
-        .setPosition(LAYOUT.sofa.x + 12, LAYOUT.sofa.y - 92)
-        .setText('[E / WASD] 🚶 Kalk')
-        .setVisible(this.currentRoom === 'main');
       return;
     }
 
@@ -5291,13 +5288,8 @@ export class HomeScene extends Phaser.Scene {
     this.nearestTarget = target;
     if (target) {
       this.interactRing.setPosition(target.x, target.y).setVisible(true);
-      this.interactPrompt
-        .setPosition(target.x, target.y - 68)
-        .setText(`[E] ${target.label}`)
-        .setVisible(true);
     } else {
       this.interactRing.setVisible(false);
-      this.interactPrompt.setVisible(false);
     }
   }
 

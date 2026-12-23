@@ -86,7 +86,6 @@ export class HudController {
   private mobToastBanner = document.getElementById('mob-toast-banner')!;
   private mobCouchBanner = document.getElementById('mob-couch-banner')!;
   private btnMobStandUp = document.getElementById('btn-mob-stand-up') as HTMLButtonElement;
-  private btnMobileSpeed = document.getElementById('btn-mobile-speed') as HTMLButtonElement;
   private btnMobileInteract = document.getElementById('btn-mobile-interact') as HTMLButtonElement;
   private btnMobFood = document.getElementById('btn-mob-food') as HTMLButtonElement;
   private btnMobLitter = document.getElementById('btn-mob-litter') as HTMLButtonElement;
@@ -204,6 +203,7 @@ export class HudController {
   private titleOwnerInput = document.getElementById('title-owner-input') as HTMLInputElement;
 
   private pauseOverlay = document.getElementById('pause-overlay')!;
+  private btnPauseCloseX = document.getElementById('btn-pause-close-x') as HTMLButtonElement;
   private pauseStationSummary = document.getElementById('pause-station-summary')!;
   private pauseCatList = document.getElementById('pause-cat-list')!;
 
@@ -329,7 +329,6 @@ export class HudController {
     });
 
     // Mobile quick-control dock bindings
-    this.btnMobileSpeed.addEventListener('click', () => this.callbacks.onCycleTimeSpeed());
     this.btnMobileInteract.addEventListener('click', () => this.callbacks.onInteractNearest());
     this.btnMobFood.addEventListener('click', () => this.callbacks.onEnterRoom('food_room'));
     this.btnMobLitter.addEventListener('click', () => this.callbacks.onEnterRoom('litter_room'));
@@ -435,6 +434,10 @@ export class HudController {
     this.btnMute.addEventListener('click', () => this.callbacks.onToggleMute());
     this.btnExit.addEventListener('click', () => this.callbacks.onRequestExit());
     this.btnResume.addEventListener('click', () => this.callbacks.onResume());
+    this.btnPauseCloseX.addEventListener('click', () => this.callbacks.onResume());
+    this.pauseOverlay.addEventListener('click', (e) => {
+      if (e.target === this.pauseOverlay) this.callbacks.onResume();
+    });
     this.btnSavePause.addEventListener('click', () => this.callbacks.onOpenSaveLoad('save'));
     this.btnLoadPause.addEventListener('click', () => this.callbacks.onOpenSaveLoad('load'));
     this.btnCustFromPause.addEventListener('click', () => this.callbacks.onOpenCustomize());
@@ -951,10 +954,10 @@ export class HudController {
   }
 
   private formatDayPhase(dayNumber: number, phase: DayPhase, clockText: string): { text: string; full: string; cls: string } {
-    if (phase === 'night') return { text: `🌙 G${dayNumber} • ${clockText}`, full: `Gün ${dayNumber} • ${clockText} • Gece`, cls: 'day-pill night' };
-    if (phase === 'evening') return { text: `🌅 G${dayNumber} • ${clockText}`, full: `Gün ${dayNumber} • ${clockText} • Akşam`, cls: 'day-pill evening' };
-    if (phase === 'dawn') return { text: `🌤️ G${dayNumber} • ${clockText}`, full: `Gün ${dayNumber} • ${clockText} • Şafak`, cls: 'day-pill' };
-    return { text: `☀️ G${dayNumber} • ${clockText}`, full: `Gün ${dayNumber} • ${clockText} • Gündüz`, cls: 'day-pill' };
+    if (phase === 'night') return { text: `🌙 Gün ${dayNumber} • ${clockText} • Gece`, full: `Gün ${dayNumber} • ${clockText} • Gece`, cls: 'day-pill night' };
+    if (phase === 'evening') return { text: `🌅 Gün ${dayNumber} • ${clockText} • Akşam`, full: `Gün ${dayNumber} • ${clockText} • Akşam`, cls: 'day-pill evening' };
+    if (phase === 'dawn') return { text: `🌤️ Gün ${dayNumber} • ${clockText} • Şafak`, full: `Gün ${dayNumber} • ${clockText} • Şafak`, cls: 'day-pill' };
+    return { text: `☀️ Gün ${dayNumber} • ${clockText} • Gündüz`, full: `Gün ${dayNumber} • ${clockText} • Gündüz`, cls: 'day-pill' };
   }
 
   syncMuteButton(muted: boolean): void {
@@ -1002,7 +1005,6 @@ export class HudController {
     const isMobileViewport = window.innerWidth <= 900 || window.innerHeight <= 540;
     this.sidePanelBackdrop.classList.toggle('open', inGame && isMobileViewport && !this.sidePanelCollapsed);
     this.lastActiveHouseId = snap.activeHouseId;
-    this.btnMobileSpeed.textContent = snap.timeSpeed === 0 ? 'Hız/Durdur · ⏸' : `Hız/Durdur · ${snap.timeSpeed}x`;
 
     const isMainRoom = snap.currentRoom === 'main';
     this.btnMobFood.style.display = isMainRoom ? 'inline-flex' : 'none';

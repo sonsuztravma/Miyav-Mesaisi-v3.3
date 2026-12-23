@@ -885,6 +885,7 @@
     }
 
     .cozy-card {
+      position: relative;
       background: var(--cream);
       border: 4px solid var(--wood);
       border-radius: 24px;
@@ -896,6 +897,42 @@
       color: var(--ink);
       max-height: 90dvh;
       overflow-y: auto;
+    }
+
+    .modal-close-x {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 2.5px solid var(--wood-dark);
+      background: var(--parchment);
+      color: var(--wood-dark);
+      font-family: 'Lilita One', 'Varela Round', sans-serif;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 0 var(--wood-dark);
+      z-index: 2;
+      transition: background 0.12s ease, transform 0.08s ease;
+    }
+
+    .modal-close-x:hover {
+      background: #fbe4e1;
+      color: #7a211a;
+    }
+
+    .modal-close-x:active {
+      transform: translateY(2px);
+      box-shadow: 0 0 0 var(--wood-dark);
+    }
+
+    #pause-overlay .card-title {
+      padding: 0 38px;
     }
 
     .card-title {
@@ -2308,15 +2345,35 @@
     }
 
     #hud-header .speed-controls {
+      display: inline-flex;
+      align-items: center;
       gap: 2px;
+      background: rgba(110, 66, 40, 0.11);
+      border: 1.5px solid rgba(110, 66, 40, 0.28);
+      border-radius: 10px;
+      padding: 2px;
+      flex: 0 0 auto;
     }
 
     #hud-header .speed-btn {
-      min-width: 24px;
+      min-width: 26px;
       min-height: 25px;
-      padding: 0 4px;
-      font-size: 10.5px;
-      border-radius: 6px;
+      padding: 0 5px;
+      font-size: 11px;
+      border-radius: 7px;
+      border: 2px solid transparent;
+    }
+
+    #hud-header .speed-btn.active {
+      background: var(--terracotta);
+      color: #fffaf0;
+      border-color: var(--wood-dark);
+      box-shadow: 0 1px 0 var(--wood-dark);
+    }
+
+    #hud-header .speed-btn.active.paused-speed {
+      background: var(--amber);
+      color: var(--wood-dark);
     }
 
     #hud-header .hud-plate.compact-stats {
@@ -2405,7 +2462,7 @@
       }
     }
 
-    @media (max-width: 1220px) {
+    @media (max-width: 1440px) {
       #hud-header .time-progress-wrap,
       #hud-header .owner-pill,
       #hud-header .owner-sep,
@@ -2608,31 +2665,47 @@
       }
 
       #hud-header .top-time-bar {
-        padding: 2px 6px;
-        background: rgba(255, 247, 232, 0.9);
+        padding: 2px 5px;
+        gap: 4px;
+        background: rgba(255, 247, 232, 0.92);
         backdrop-filter: blur(4px);
         box-shadow: 0 2px 8px rgba(24, 10, 4, 0.28);
+        pointer-events: auto;
+      }
+
+      #hud-header .speed-controls {
+        display: inline-flex;
+        gap: 1.5px;
+        padding: 2px;
+      }
+
+      #hud-header .speed-btn {
+        min-width: 24px;
+        min-height: 24px;
+        padding: 0 4.5px;
+        font-size: 10.5px;
       }
 
       #hud-header .hud-plate.compact-stats {
-        padding: 3px 8px;
-        gap: 6px;
-        background: rgba(255, 247, 232, 0.9);
+        padding: 3px 7px;
+        gap: 5px;
+        background: rgba(255, 247, 232, 0.92);
         backdrop-filter: blur(4px);
         box-shadow: 0 2px 8px rgba(24, 10, 4, 0.28);
+        pointer-events: auto;
       }
 
       #hud-header .day-pill {
-        font-size: 11px;
+        font-size: 10.5px;
         padding: 2px 6px;
       }
 
       #hud-header .stat-inline {
-        font-size: 12.5px;
+        font-size: 12px;
       }
 
       #hud-header .hygiene-inline .hygiene-track {
-        width: 38px;
+        width: 34px;
         height: 7px;
       }
 
@@ -2646,20 +2719,15 @@
       }
 
       #hud-header .hud-row-right {
-        gap: 5px;
+        gap: 4px;
         pointer-events: auto;
       }
 
-      #btn-mobile-speed,
       #btn-pause {
         width: auto !important;
         min-width: 0 !important;
         padding: 0 8px !important;
         font-size: 11px !important;
-      }
-      #hud-header #btn-speed-0 {
-        width: auto;
-        padding: 0 7px;
       }
 
       #hud-footer {
@@ -2740,23 +2808,35 @@
     }
 
     @media (max-height: 460px) and (max-width: 900px) {
-      #hud-header #btn-speed-0 {
-        width: auto;
-        padding: 0 7px;
-      }
       #hud-header .hud-btn {
-        min-width: 34px;
-        min-height: 34px;
-        width: 34px;
-        height: 34px;
+        min-width: 32px;
+        min-height: 32px;
+        width: 32px;
+        height: 32px;
         padding: 0;
         border-radius: 10px;
         background: rgba(255, 247, 232, 0.92);
         backdrop-filter: blur(4px);
         box-shadow: 0 2px 8px rgba(24, 10, 4, 0.32);
-        font-size: 14px;
+        font-size: 13.5px;
       }
-      #btn-mobile-speed,
+      #hud-header .hygiene-inline .hygiene-track {
+        display: none;
+      }
+      #hud-header .day-pill {
+        font-size: 10px;
+        padding: 2px 5px;
+      }
+      #hud-header .speed-btn {
+        min-width: 22px;
+        min-height: 22px;
+        padding: 0 4px;
+        font-size: 10px;
+      }
+      #hud-header .stat-inline,
+      #hud-header .hygiene-inline {
+        font-size: 11px;
+      }
       #btn-pause {
         width: auto !important;
         padding: 0 7px !important;
@@ -2772,54 +2852,77 @@
       }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 560px) {
       #hud-header {
-        gap: 3px;
-        padding-left: 5px;
-        padding-right: 5px;
-      }
-      #hud-header #top-time-bar {
-        display: none !important;
+        flex-wrap: wrap;
+        row-gap: 4px;
+        column-gap: 4px;
+        padding-left: 6px;
+        padding-right: 6px;
       }
       #hud-header .hud-row-left {
-        flex: 0 1 auto;
-        overflow: visible;
+        display: contents;
+      }
+      #hud-header #top-time-bar {
+        display: inline-flex !important;
+        order: 1;
+        flex: 1 0 100%;
+        justify-content: space-between;
+        width: 100%;
+        padding: 2px 6px;
+        gap: 4px;
+        pointer-events: auto;
+      }
+      #hud-header .day-pill {
+        font-size: 10.5px;
+        padding: 2px 6px;
+      }
+      #hud-header .speed-btn {
+        min-width: 23px;
+        min-height: 23px;
+        padding: 0 4px;
+        font-size: 10px;
       }
       #hud-header .hud-plate.compact-stats {
+        order: 2;
+        flex: 0 1 auto;
+        gap: 4px;
+        padding: 2px 7px;
+        pointer-events: auto;
+      }
+      #hud-header .hud-row-right {
+        order: 3;
+        flex: 0 0 auto;
+        margin-left: auto;
         gap: 3px;
-        padding: 2px 5px;
       }
-      #hud-header .stat-inline {
-        font-size: 10.5px;
-      }
+      #hud-header .stat-inline,
       #hud-header .hygiene-inline {
-        font-size: 10.5px;
-        gap: 2px;
+        font-size: 11px;
       }
       #hud-header .hygiene-inline .hygiene-track {
         display: none;
       }
       #hud-header .hud-btn {
-        min-width: 28px;
+        min-width: 30px;
         min-height: 30px;
-        width: 28px;
+        width: 30px;
         height: 30px;
-        font-size: 12.5px;
+        font-size: 13px;
         padding: 0;
       }
-      #btn-mobile-speed,
       #btn-pause {
         width: auto !important;
-        padding: 0 5px !important;
-        font-size: 9.5px !important;
+        padding: 0 8px !important;
+        font-size: 11px !important;
         white-space: nowrap;
       }
-      #hud-header .hud-row-right {
-        gap: 2px;
+      .mobile-toast-slot {
+        top: 82px;
       }
     }
 
-    @media (min-width: 520px) and (max-width: 900px) {
+    @media (min-width: 561px) and (max-width: 900px) {
       .mob-zoom-pair {
         display: inline-flex;
       }
@@ -2832,15 +2935,15 @@
     <header id="hud-header" aria-label="Üst Oyun Menüsü">
       <div class="hud-row-left">
         <div id="top-time-bar" class="top-time-bar" aria-label="Zaman Çubuğu ve Hız Kontrolleri">
-          <span id="hud-day-pill" class="day-pill" title="Gün 1 • 08:52 • Gündüz">☀️ G1 • 08:52</span>
+          <span id="hud-day-pill" class="day-pill" title="Gün 1 • 08:52 • Gündüz">☀️ Gün 1 • 08:52 • Gündüz</span>
           <div class="time-progress-wrap desktop-only" title="Gün İlerlemesi">
             <div class="time-bar-track">
               <div id="time-bar-fill" class="time-bar-fill"></div>
               <div id="time-bar-knob" class="time-bar-knob"></div>
             </div>
           </div>
-          <div class="speed-controls desktop-only" role="group" aria-label="Oyun Hızı">
-            <button id="btn-speed-0" class="speed-btn paused-speed" data-speed="0" type="button" title="Hız / Zamanı Durdur">⏸ Hız/Durdur</button>
+          <div class="speed-controls" role="group" aria-label="Oyun Hızı">
+            <button id="btn-speed-0" class="speed-btn paused-speed" data-speed="0" type="button" title="Zamanı Durdur">⏸</button>
             <button id="btn-speed-05" class="speed-btn" data-speed="0.5" type="button" title="Yavaş (0.5x)">0.5x</button>
             <button id="btn-speed-1" class="speed-btn active" data-speed="1" type="button" title="Normal (1x)">1x</button>
             <button id="btn-speed-2" class="speed-btn" data-speed="2" type="button" title="Hızlı (2x)">2x</button>
@@ -2865,35 +2968,34 @@
         </div>
 
         <div id="house-switcher" class="house-switcher desktop-only" style="display:none;" role="tablist" aria-label="Ev Seçici">
-          <button id="btn-house-1" class="house-tab active" type="button" role="tab" title="1. Eve Geç (1)">
+          <button id="btn-house-1" class="house-tab active" type="button" role="tab" title="1. Eve Geç">
             <span>🏠1</span>
             <span id="house-1-count" class="house-count">20</span>
             <span id="house-1-warn" class="house-warn-dot" style="display:none;">!</span>
           </button>
-          <button id="btn-house-2" class="house-tab" type="button" role="tab" title="2. Eve Geç (2)">
+          <button id="btn-house-2" class="house-tab" type="button" role="tab" title="2. Eve Geç">
             <span>🏠2</span>
             <span id="house-2-count" class="house-count">1</span>
             <span id="house-2-warn" class="house-warn-dot" style="display:none;">!</span>
           </button>
         </div>
 
-        <button id="btn-auto-service" class="hud-btn primary desktop-only" type="button" style="display:none;min-height:32px;padding:3px 9px;font-size:12px;box-shadow:0 2px 0 var(--wood-dark);" title="Odadaki tüm eksik/kirli kapları sırayla doldur veya temizle (R)">⚡<span class="btn-lbl"> Hepsini Bak</span></button>
+        <button id="btn-auto-service" class="hud-btn primary desktop-only" type="button" style="display:none;min-height:32px;padding:3px 9px;font-size:12px;box-shadow:0 2px 0 var(--wood-dark);" title="Odadaki tüm eksik/kirli kapları sırayla doldur veya temizle">⚡<span class="btn-lbl"> Hepsini Bak</span></button>
         <button id="btn-back-main" class="hud-btn sage desktop-only" type="button" style="display:none;" title="Ana Odaya Dön">🏠<span class="btn-lbl"> Ana Oda</span></button>
       </div>
 
       <div class="hud-row-right">
         <button id="btn-diff-quick" class="hud-btn diff-quick-btn diff-medium desktop-only" type="button" title="Zorluk Seviyesini Değiştir (Kolay / Orta / Zor)">⚖️ Orta</button>
-        <button id="btn-mobile-speed" class="hud-btn mobile-only" type="button" title="Oyun Hızı / Durdur" aria-label="Oyun Hızını Değiştir veya Durdur">Hız/Durdur · 1x</button>
         <button id="btn-fullscreen" class="hud-btn" type="button" title="Tam Ekran" aria-label="Tam Ekran Aç veya Kapat" aria-pressed="false">⛶<span class="btn-lbl"> Tam Ekran</span></button>
-        <button id="btn-photo" class="hud-btn" type="button" title="Fotoğraf Çek (C)">📷<span class="btn-lbl"> Fotoğraf</span></button>
+        <button id="btn-photo" class="hud-btn" type="button" title="Fotoğraf Çek">📷<span class="btn-lbl"> Fotoğraf</span></button>
         <button id="btn-album" class="hud-btn desktop-only" type="button" title="Fotoğraf Albümü">🖼️<span class="btn-lbl"> Albüm</span><span id="album-count-badge" class="album-badge" style="display:none;">0</span></button>
         <button id="btn-journal" class="hud-btn desktop-only" type="button" title="Kedi Günlüğü">📖<span class="btn-lbl"> Günlük</span></button>
         <button id="btn-cats-panel" class="hud-btn desktop-only" type="button" title="Kedilerim &amp; Profil">🐱<span class="btn-lbl"> Kedilerim</span></button>
         <button id="btn-save" class="hud-btn desktop-only" type="button" title="Kaydet">💾</button>
-        <button id="btn-help" class="hud-btn desktop-only" type="button" title="Nasıl Oynanır? (H)" aria-label="Nasıl Oynanır">❓</button>
-        <button id="btn-mute" class="hud-btn desktop-only" type="button" title="Müzik ve Efektleri Sessize Al / Aç (M)" aria-label="Müzik ve Efektleri Sessize Al" aria-pressed="false">🔊</button>
+        <button id="btn-help" class="hud-btn desktop-only" type="button" title="Nasıl Oynanır?" aria-label="Nasıl Oynanır">❓</button>
+        <button id="btn-mute" class="hud-btn desktop-only" type="button" title="Müzik ve Efektleri Sessize Al / Aç" aria-label="Müzik ve Efektleri Sessize Al" aria-pressed="false">🔊</button>
         <button id="btn-side-toggle-top" class="hud-btn" type="button" title="Bildirim Panelini Aç / Kapat" aria-expanded="true">🔔<span id="top-alert-badge" class="side-alert-badge">0</span></button>
-        <button id="btn-pause" class="hud-btn" type="button" title="Menü / Mola (P)" style="width:auto;padding:0 9px;">☰ Menü</button>
+        <button id="btn-pause" class="hud-btn" type="button" title="Menü / Mola" style="width:auto;padding:0 9px;">☰ Menü</button>
         <button id="btn-exit" class="hud-btn exit-btn desktop-only" type="button" title="Oyundan Çık / Ana Menüye Dön">🚪</button>
       </div>
     </header>
@@ -2981,15 +3083,15 @@
         <div id="paused-time-badge" class="paused-time-badge">⏸ Zaman Duraklatıldı • Sürükleyerek gez veya 📷 fotoğraf çek</div>
         <div id="couch-rest-banner" class="rest-banner" role="status" aria-live="polite">
           <span>🛋️ Koltukta keyif yapıyorsun • Kedilerin mutluluğu artıyor ❤️</span>
-          <button id="btn-stand-up" class="hud-btn small primary" type="button" title="Koltuktan Kalk (E, Boşluk veya WASD)">🚶 Kalk</button>
+          <button id="btn-stand-up" class="hud-btn small primary" type="button" title="Koltuktan Kalk">🚶 Kalk</button>
         </div>
         <div id="toast-banner" class="toast-banner"></div>
       </div>
 
       <div id="zoom-controls" class="zoom-controls" aria-label="Kamera Yakınlaştırma">
-        <button id="btn-zoom-out" class="zoom-btn" type="button" title="Uzaklaş (-)">−</button>
-        <button id="btn-zoom-reset" class="zoom-btn pct" type="button" title="Varsayılan Yakınlaştırma (0)">100%</button>
-        <button id="btn-zoom-in" class="zoom-btn" type="button" title="Yaklaş (+)">+</button>
+        <button id="btn-zoom-out" class="zoom-btn" type="button" title="Uzaklaş">−</button>
+        <button id="btn-zoom-reset" class="zoom-btn pct" type="button" title="Varsayılan Yakınlaştırma">100%</button>
+        <button id="btn-zoom-in" class="zoom-btn" type="button" title="Yaklaş">+</button>
       </div>
     </footer>
   </div>
@@ -3051,6 +3153,7 @@
   <!-- Pause ("Mola") Overlay -->
   <div id="pause-overlay" class="overlay-backdrop">
     <div class="cozy-card">
+      <button id="btn-pause-close-x" class="modal-close-x" type="button" title="Menüyü Kapat" aria-label="Menüyü Kapat">✕</button>
       <h2 class="card-title" style="font-size:30px;">⏸️ Kısa Mola</h2>
       <p class="card-sub">Zaman durdu! Odaları ve kedilerini incele, sıradaki hamleni planla.</p>
 
