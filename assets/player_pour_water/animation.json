@@ -1,0 +1,114 @@
+{
+  "anims": [
+    {
+      "key": "player_pour_water",
+      "type": "frame",
+      "frameRate": 24,
+      "repeat": 0,
+      "frames": [
+        {
+          "key": "player_pour_water__f000",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pour_water__f001",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pour_water__f002",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pour_water__f003",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pour_water__f004",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pour_water__f005",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pour_water__f006",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pour_water__f007",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pour_water__f008",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pour_water__f009",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pour_water__f010",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pour_water__f011",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pour_water__f012",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pour_water__f013",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pour_water__f014",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pour_water__f015",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pour_water__f016",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pour_water__f017",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pour_water__f018",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pour_water__f019",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pour_water__f020",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pour_water__f021",
+          "frame": "__BASE"
+        }
+      ]
+    }
+  ],
+  "textureSize": [
+    64,
+    128
+  ],
+  "contentBox": [
+    7,
+    21,
+    57,
+    126
+  ],
+  "origin": [
+    0.5,
+    0.9844
+  ]
+}

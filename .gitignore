@@ -1,0 +1,12 @@
+# Bağımlılıklar
+node_modules/
+
+# Sistem ve log dosyaları
+*.log
+.DS_Store
+Thumbs.db
+_site/
+
+# Editör klasörleri
+.vscode/
+.idea/

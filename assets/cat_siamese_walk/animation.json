@@ -1,0 +1,75 @@
+{
+  "anims": [
+    {
+      "key": "cat_siamese_walk",
+      "type": "frame",
+      "frameRate": 10,
+      "repeat": -1,
+      "frames": [
+        {
+          "key": "cat_siamese_walk__f000",
+          "frame": "__BASE"
+        },
+        {
+          "key": "cat_siamese_walk__f001",
+          "frame": "__BASE"
+        },
+        {
+          "key": "cat_siamese_walk__f002",
+          "frame": "__BASE"
+        },
+        {
+          "key": "cat_siamese_walk__f003",
+          "frame": "__BASE"
+        },
+        {
+          "key": "cat_siamese_walk__f004",
+          "frame": "__BASE"
+        },
+        {
+          "key": "cat_siamese_walk__f005",
+          "frame": "__BASE"
+        },
+        {
+          "key": "cat_siamese_walk__f006",
+          "frame": "__BASE"
+        },
+        {
+          "key": "cat_siamese_walk__f007",
+          "frame": "__BASE"
+        },
+        {
+          "key": "cat_siamese_walk__f008",
+          "frame": "__BASE"
+        },
+        {
+          "key": "cat_siamese_walk__f009",
+          "frame": "__BASE"
+        },
+        {
+          "key": "cat_siamese_walk__f010",
+          "frame": "__BASE"
+        },
+        {
+          "key": "cat_siamese_walk__f011",
+          "frame": "__BASE"
+        }
+      ]
+    }
+  ],
+  "cycleSeconds": 1.2,
+  "textureSize": [
+    128,
+    128
+  ],
+  "contentBox": [
+    29,
+    63,
+    99,
+    124
+  ],
+  "origin": [
+    0.5,
+    0.9688
+  ]
+}

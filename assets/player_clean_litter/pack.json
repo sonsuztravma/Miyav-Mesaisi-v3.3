@@ -1,0 +1,126 @@
+{
+  "player_clean_litter": {
+    "files": [
+      {
+        "type": "image",
+        "key": "player_clean_litter__f000",
+        "url": "assets/player_clean_litter/frame_000.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f001",
+        "url": "assets/player_clean_litter/frame_001.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f002",
+        "url": "assets/player_clean_litter/frame_002.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f003",
+        "url": "assets/player_clean_litter/frame_003.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f004",
+        "url": "assets/player_clean_litter/frame_004.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f005",
+        "url": "assets/player_clean_litter/frame_005.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f006",
+        "url": "assets/player_clean_litter/frame_006.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f007",
+        "url": "assets/player_clean_litter/frame_007.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f008",
+        "url": "assets/player_clean_litter/frame_008.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f009",
+        "url": "assets/player_clean_litter/frame_009.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f010",
+        "url": "assets/player_clean_litter/frame_010.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f011",
+        "url": "assets/player_clean_litter/frame_011.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f012",
+        "url": "assets/player_clean_litter/frame_012.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f013",
+        "url": "assets/player_clean_litter/frame_013.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f014",
+        "url": "assets/player_clean_litter/frame_014.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f015",
+        "url": "assets/player_clean_litter/frame_015.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f016",
+        "url": "assets/player_clean_litter/frame_016.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f017",
+        "url": "assets/player_clean_litter/frame_017.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f018",
+        "url": "assets/player_clean_litter/frame_018.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f019",
+        "url": "assets/player_clean_litter/frame_019.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f020",
+        "url": "assets/player_clean_litter/frame_020.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f021",
+        "url": "assets/player_clean_litter/frame_021.png"
+      },
+      {
+        "type": "image",
+        "key": "player_clean_litter__f022",
+        "url": "assets/player_clean_litter/frame_022.png"
+      },
+      {
+        "type": "animation",
+        "key": "player_clean_litter__anims",
+        "url": "assets/player_clean_litter/animation.json"
+      }
+    ]
+  }
+}

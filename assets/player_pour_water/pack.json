@@ -1,0 +1,121 @@
+{
+  "player_pour_water": {
+    "files": [
+      {
+        "type": "image",
+        "key": "player_pour_water__f000",
+        "url": "assets/player_pour_water/frame_000.png"
+      },
+      {
+        "type": "image",
+        "key": "player_pour_water__f001",
+        "url": "assets/player_pour_water/frame_001.png"
+      },
+      {
+        "type": "image",
+        "key": "player_pour_water__f002",
+        "url": "assets/player_pour_water/frame_002.png"
+      },
+      {
+        "type": "image",
+        "key": "player_pour_water__f003",
+        "url": "assets/player_pour_water/frame_003.png"
+      },
+      {
+        "type": "image",
+        "key": "player_pour_water__f004",
+        "url": "assets/player_pour_water/frame_004.png"
+      },
+      {
+        "type": "image",
+        "key": "player_pour_water__f005",
+        "url": "assets/player_pour_water/frame_005.png"
+      },
+      {
+        "type": "image",
+        "key": "player_pour_water__f006",
+        "url": "assets/player_pour_water/frame_006.png"
+      },
+      {
+        "type": "image",
+        "key": "player_pour_water__f007",
+        "url": "assets/player_pour_water/frame_007.png"
+      },
+      {
+        "type": "image",
+        "key": "player_pour_water__f008",
+        "url": "assets/player_pour_water/frame_008.png"
+      },
+      {
+        "type": "image",
+        "key": "player_pour_water__f009",
+        "url": "assets/player_pour_water/frame_009.png"
+      },
+      {
+        "type": "image",
+        "key": "player_pour_water__f010",
+        "url": "assets/player_pour_water/frame_010.png"
+      },
+      {
+        "type": "image",
+        "key": "player_pour_water__f011",
+        "url": "assets/player_pour_water/frame_011.png"
+      },
+      {
+        "type": "image",
+        "key": "player_pour_water__f012",
+        "url": "assets/player_pour_water/frame_012.png"
+      },
+      {
+        "type": "image",
+        "key": "player_pour_water__f013",
+        "url": "assets/player_pour_water/frame_013.png"
+      },
+      {
+        "type": "image",
+        "key": "player_pour_water__f014",
+        "url": "assets/player_pour_water/frame_014.png"
+      },
+      {
+        "type": "image",
+        "key": "player_pour_water__f015",
+        "url": "assets/player_pour_water/frame_015.png"
+      },
+      {
+        "type": "image",
+        "key": "player_pour_water__f016",
+        "url": "assets/player_pour_water/frame_016.png"
+      },
+      {
+        "type": "image",
+        "key": "player_pour_water__f017",
+        "url": "assets/player_pour_water/frame_017.png"
+      },
+      {
+        "type": "image",
+        "key": "player_pour_water__f018",
+        "url": "assets/player_pour_water/frame_018.png"
+      },
+      {
+        "type": "image",
+        "key": "player_pour_water__f019",
+        "url": "assets/player_pour_water/frame_019.png"
+      },
+      {
+        "type": "image",
+        "key": "player_pour_water__f020",
+        "url": "assets/player_pour_water/frame_020.png"
+      },
+      {
+        "type": "image",
+        "key": "player_pour_water__f021",
+        "url": "assets/player_pour_water/frame_021.png"
+      },
+      {
+        "type": "animation",
+        "key": "player_pour_water__anims",
+        "url": "assets/player_pour_water/animation.json"
+      }
+    ]
+  }
+}

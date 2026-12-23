@@ -1,0 +1,118 @@
+{
+  "anims": [
+    {
+      "key": "player_clean_litter",
+      "type": "frame",
+      "frameRate": 24,
+      "repeat": 0,
+      "frames": [
+        {
+          "key": "player_clean_litter__f000",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f001",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f002",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f003",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f004",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f005",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f006",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f007",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f008",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f009",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f010",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f011",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f012",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f013",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f014",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f015",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f016",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f017",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f018",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f019",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f020",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f021",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_clean_litter__f022",
+          "frame": "__BASE"
+        }
+      ]
+    }
+  ],
+  "textureSize": [
+    128,
+    128
+  ],
+  "contentBox": [
+    19,
+    19,
+    109,
+    124
+  ],
+  "origin": [
+    0.5,
+    0.9688
+  ]
+}

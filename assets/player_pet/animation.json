@@ -1,0 +1,106 @@
+{
+  "anims": [
+    {
+      "key": "player_pet",
+      "type": "frame",
+      "frameRate": 24,
+      "repeat": 0,
+      "frames": [
+        {
+          "key": "player_pet__f000",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pet__f001",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pet__f002",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pet__f003",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pet__f004",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pet__f005",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pet__f006",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pet__f007",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pet__f008",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pet__f009",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pet__f010",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pet__f011",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pet__f012",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pet__f013",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pet__f014",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pet__f015",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pet__f016",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pet__f017",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pet__f018",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_pet__f019",
+          "frame": "__BASE"
+        }
+      ]
+    }
+  ],
+  "textureSize": [
+    128,
+    128
+  ],
+  "contentBox": [
+    30,
+    19,
+    98,
+    124
+  ],
+  "origin": [
+    0.5,
+    0.9688
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "anims": [
+    {
+      "key": "player_idle",
+      "type": "frame",
+      "frameRate": 10,
+      "repeat": -1,
+      "frames": [
+        {
+          "key": "player_idle__f000",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_idle__f001",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_idle__f002",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_idle__f003",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_idle__f004",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_idle__f005",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_idle__f006",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_idle__f007",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_idle__f008",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_idle__f009",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_idle__f010",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_idle__f011",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_idle__f012",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_idle__f013",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_idle__f014",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_idle__f015",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_idle__f016",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_idle__f017",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_idle__f018",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_idle__f019",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_idle__f020",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_idle__f021",
+          "frame": "__BASE"
+        }
+      ]
+    }
+  ],
+  "textureSize": [
+    64,
+    128
+  ],
+  "contentBox": [
+    7,
+    20,
+    57,
+    126
+  ],
+  "origin": [
+    0.5,
+    0.9844
+  ]
+}

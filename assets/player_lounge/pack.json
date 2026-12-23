@@ -1,0 +1,121 @@
+{
+  "player_lounge": {
+    "files": [
+      {
+        "type": "image",
+        "key": "player_lounge__f000",
+        "url": "assets/player_lounge/frame_000.png"
+      },
+      {
+        "type": "image",
+        "key": "player_lounge__f001",
+        "url": "assets/player_lounge/frame_001.png"
+      },
+      {
+        "type": "image",
+        "key": "player_lounge__f002",
+        "url": "assets/player_lounge/frame_002.png"
+      },
+      {
+        "type": "image",
+        "key": "player_lounge__f003",
+        "url": "assets/player_lounge/frame_003.png"
+      },
+      {
+        "type": "image",
+        "key": "player_lounge__f004",
+        "url": "assets/player_lounge/frame_004.png"
+      },
+      {
+        "type": "image",
+        "key": "player_lounge__f005",
+        "url": "assets/player_lounge/frame_005.png"
+      },
+      {
+        "type": "image",
+        "key": "player_lounge__f006",
+        "url": "assets/player_lounge/frame_006.png"
+      },
+      {
+        "type": "image",
+        "key": "player_lounge__f007",
+        "url": "assets/player_lounge/frame_007.png"
+      },
+      {
+        "type": "image",
+        "key": "player_lounge__f008",
+        "url": "assets/player_lounge/frame_008.png"
+      },
+      {
+        "type": "image",
+        "key": "player_lounge__f009",
+        "url": "assets/player_lounge/frame_009.png"
+      },
+      {
+        "type": "image",
+        "key": "player_lounge__f010",
+        "url": "assets/player_lounge/frame_010.png"
+      },
+      {
+        "type": "image",
+        "key": "player_lounge__f011",
+        "url": "assets/player_lounge/frame_011.png"
+      },
+      {
+        "type": "image",
+        "key": "player_lounge__f012",
+        "url": "assets/player_lounge/frame_012.png"
+      },
+      {
+        "type": "image",
+        "key": "player_lounge__f013",
+        "url": "assets/player_lounge/frame_013.png"
+      },
+      {
+        "type": "image",
+        "key": "player_lounge__f014",
+        "url": "assets/player_lounge/frame_014.png"
+      },
+      {
+        "type": "image",
+        "key": "player_lounge__f015",
+        "url": "assets/player_lounge/frame_015.png"
+      },
+      {
+        "type": "image",
+        "key": "player_lounge__f016",
+        "url": "assets/player_lounge/frame_016.png"
+      },
+      {
+        "type": "image",
+        "key": "player_lounge__f017",
+        "url": "assets/player_lounge/frame_017.png"
+      },
+      {
+        "type": "image",
+        "key": "player_lounge__f018",
+        "url": "assets/player_lounge/frame_018.png"
+      },
+      {
+        "type": "image",
+        "key": "player_lounge__f019",
+        "url": "assets/player_lounge/frame_019.png"
+      },
+      {
+        "type": "image",
+        "key": "player_lounge__f020",
+        "url": "assets/player_lounge/frame_020.png"
+      },
+      {
+        "type": "image",
+        "key": "player_lounge__f021",
+        "url": "assets/player_lounge/frame_021.png"
+      },
+      {
+        "type": "animation",
+        "key": "player_lounge__anims",
+        "url": "assets/player_lounge/animation.json"
+      }
+    ]
+  }
+}

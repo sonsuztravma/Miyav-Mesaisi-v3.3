@@ -1,0 +1,114 @@
+{
+  "anims": [
+    {
+      "key": "player_lounge",
+      "type": "frame",
+      "frameRate": 10,
+      "repeat": -1,
+      "frames": [
+        {
+          "key": "player_lounge__f000",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_lounge__f001",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_lounge__f002",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_lounge__f003",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_lounge__f004",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_lounge__f005",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_lounge__f006",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_lounge__f007",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_lounge__f008",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_lounge__f009",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_lounge__f010",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_lounge__f011",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_lounge__f012",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_lounge__f013",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_lounge__f014",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_lounge__f015",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_lounge__f016",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_lounge__f017",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_lounge__f018",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_lounge__f019",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_lounge__f020",
+          "frame": "__BASE"
+        },
+        {
+          "key": "player_lounge__f021",
+          "frame": "__BASE"
+        }
+      ]
+    }
+  ],
+  "textureSize": [
+    256,
+    128
+  ],
+  "contentBox": [
+    31,
+    29,
+    225,
+    124
+  ],
+  "origin": [
+    0.5,
+    0.9688
+  ]
+}
